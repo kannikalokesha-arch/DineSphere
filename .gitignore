@@ -15,5 +15,8 @@ instance/
 htmlcov/
 .coverage
 *.log
+*.pem
+*.key
+credentials*.json
 Thumbs.db
 .DS_Store
