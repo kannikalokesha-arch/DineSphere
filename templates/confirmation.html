@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Booking Confirmed | DineSphere{% endblock %}
+{% block content %}
+<section class="page-shell narrow-shell">
+    <div class="booking-card confirmation-card">
+        <span class="status-badge">Confirmed</span>
+        <p class="eyebrow">Reservation complete</p>
+        <h1>We look forward to welcoming you</h1>
+        <p>Thank you, <strong>{{ reservation.customer_name }}</strong>. Table #{{ reservation.table_number }} is reserved for you.</p>
+        <dl class="reservation-details">
+            <div><dt>Booking reference</dt><dd>{{ reservation.booking_ref }}</dd></div>
+            <div><dt>Date and time</dt><dd>{{ reservation.booking_start.replace('T', ' ') }}</dd></div>
+            <div><dt>Guests</dt><dd>{{ reservation.guests }}</dd></div>
+            <div><dt>Assigned table</dt><dd>Table #{{ reservation.table_number }}</dd></div>
+        </dl>
+        <a class="primary-button" href="{{ url_for('home') }}">Make another booking</a>
+    </div>
+</section>
+{% endblock %}

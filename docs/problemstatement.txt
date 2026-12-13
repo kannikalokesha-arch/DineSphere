@@ -1,0 +1,132 @@
+# COMPLETE PROJECT ORGANIZATION, UI INTEGRATION, RENAMING & SECURITY INSTRUCTIONS
+
+Act as a senior full-stack developer. Inspect my entire existing Flask project and complete the following tasks automatically. Do not give me instructions to perform file operations manually. Make the changes directly in the project.
+
+**PROJECT NAME:** DineSphere – AI-Powered Smart Restaurant Reservation Platform.
+
+**1. INSPECT THE PROJECT**
+- Inspect all existing folders, files, Python code, templates, CSS, JavaScript, database and configuration.
+- Understand the existing Flask backend before changing anything.
+- Identify duplicate, misplaced, missing and unnecessary files.
+- Preserve all working functionality and existing data.
+
+**2. ORGANIZE THE PROJECT**
+- Arrange the project professionally using Flask conventions.
+- Keep Python application files in the appropriate location.
+- Put HTML templates inside `templates/`.
+- Put CSS inside `static/css/`.
+- Put JavaScript inside `static/js/`.
+- Put images inside `static/images/`.
+- Keep the original Google Stitch files safely inside `stitch_design/`.
+- Organize documentation and configuration files properly.
+- Create missing folders automatically.
+- Update all file references and Flask paths after moving files.
+- Do not delete important files or user data.
+
+**3. INTEGRATE GOOGLE STITCH DESIGN**
+- Use my existing files inside `stitch_design/` as the frontend source.
+- Integrate the design into the existing Flask application.
+- Preserve the design's animations, transitions, typography, images and responsive layout.
+- Use Flask `render_template()` and `url_for()` correctly.
+- Ensure all pages, images, CSS and JavaScript load correctly.
+- Make the website responsive on mobile, tablet and desktop.
+- Do not replace the existing backend with static HTML.
+
+**4. RENAME THE ENTIRE PROJECT**
+- Replace all previous project branding, especially the old name containing "Security", with `DineSphere`.
+- Use the full formal title: `DineSphere – AI-Powered Smart Restaurant Reservation Platform`.
+- Update the browser title, logo, homepage, navigation, footer, login, reservations, admin dashboard, AI concierge, messages, metadata, README and all other user-facing project branding.
+- Search the entire project again and report any remaining old branding.
+- Do not remove or rename actual security features, authentication code, security configurations or technical references just because they contain the word "security".
+
+**5. PRESERVE ALL BACKEND FUNCTIONALITY**
+Do not break or remove:
+- User registration and login.
+- Admin authentication and dashboard.
+- Restaurant reservation and cancellation.
+- Table availability and capacity checking.
+- Database operations and existing records.
+- AI concierge and its offline fallback.
+- Form validation and CSRF protection.
+- Rate limiting and security headers.
+- Existing Flask routes and business logic.
+Fix integration errors where necessary.
+
+**6. ENVIRONMENT VARIABLES AND API KEY SECURITY – CRITICAL**
+- Keep the actual `.env` file in the project root.
+- Ensure `.env` is ignored by Git.
+- Update `.gitignore` to ignore `.env`, `.env.*`, secrets, virtual environments, cache files, local databases and unnecessary generated files.
+- Add an exception so `.env.example` remains trackable.
+- Never read out, print, copy, expose, hardcode or commit actual API keys, passwords or secret values.
+- Never put secrets in HTML, CSS, JavaScript, README or frontend code.
+- Keep placeholders only in `.env.example`.
+- If `.env` is already tracked by Git, remove it from Git tracking without deleting the local file.
+- Never overwrite or delete my actual `.env`.
+- Check that Gemini and Groq API keys are accessed only through environment variables.
+- Do not push anything to GitHub without my explicit approval.
+
+**7. REQUIREMENTS AND DEPENDENCIES**
+- Inspect `requirements.txt` and compare it with the actual imports.
+- Add missing required packages and remove only genuinely unnecessary dependencies.
+- Avoid installing duplicate or unnecessary packages.
+- Preserve compatible version constraints.
+- Do not introduce paid services or unnecessary subscriptions.
+- Clearly identify optional APIs and services that may have usage limits or costs.
+
+**8. SECURITY AND PRODUCTION READINESS**
+- Remove insecure default admin credentials and require properly configured environment variables.
+- Ensure SECRET_KEY is securely configured and remains stable across restarts.
+- Keep password hashing, CSRF protection, input validation and secure session handling.
+- Configure secure cookies appropriately for HTTPS deployment.
+- Check file uploads, database access, error handling and sensitive information exposure.
+- Preserve local Windows compatibility and Linux/AWS EC2 deployment compatibility.
+- Use Flask's development server for local Windows testing and Gunicorn for Linux production.
+- Do not claim the application is production-ready until the relevant checks pass.
+
+**9. TEST EVERYTHING**
+- Check Python imports and syntax.
+- Check all Flask routes and templates.
+- Check static file paths and frontend assets.
+- Check registration, login, admin authentication and reservations.
+- Check database connectivity and existing records.
+- Check AI concierge and offline fallback.
+- Check browser console errors where possible.
+- Check that `.env` is ignored and not tracked by Git.
+- Fix errors introduced by your changes.
+- Do not claim a test passed unless you actually ran it.
+
+**10. FINAL REPORT**
+After completing the work, provide:
+1. Final project folder structure.
+2. Files created, modified, moved or removed.
+3. Confirmation that all old branding was replaced.
+4. Confirmation that `.env` remains local and protected.
+5. Dependency changes.
+6. Tests actually performed and their results.
+7. Remaining errors or tasks requiring my attention.
+8. Exact PowerShell commands to run the project locally.
+9. Exact Git commands to review and safely push the project later.
+
+**STRICT RULES**
+- Work directly inside my existing project.
+- Do not create an unrelated replacement application.
+- Do not destroy working code or database records.
+- Do not overwrite my `.env`.
+- Do not expose API keys or passwords.
+- Do not remove security functionality.
+- Do not deploy, delete important files, or push to GitHub without my approval.
+- Do not ask me to manually organize files when you can do it yourself.
+- If a change could destroy data or expose secrets, stop and ask me first.
+- Complete the work systematically and prioritize correctness, security and functionality over speed.
+
+**11. ADDITIONAL QUALITY REQUIREMENTS**
+- Create a backup of the existing project and database before making structural changes.
+- Never reset, overwrite, delete or recreate the existing database or its records without my approval.
+- Maintain consistent DineSphere branding, typography, colors, buttons, navigation and layout across every page.
+- Optimize images, animations, scripts and stylesheets for good loading performance.
+- Ensure accessibility, readable contrast, keyboard navigation and responsive layouts.
+- Add user-friendly loading indicators, success messages, validation messages and error pages.
+- Prevent duplicate reservations and validate table availability on the server side.
+- Ensure users cannot access admin-only routes or another user's private reservation information.
+- Test the complete application after integration, including frontend-to-backend communication.
+- Report any incomplete feature honestly. Never use fake buttons, placeholder functionality or simulated success messages in the final application.

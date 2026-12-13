@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}AI Concierge | DineSphere{% endblock %}
+{% block content %}
+<section class="page-shell narrow-shell">
+    <div class="concierge-card large">
+        <p class="eyebrow">AI dining assistant</p>
+        <h1>DineSphere AI Concierge</h1>
+        <p>Get live table guidance and restaurant information.</p>
+        <div id="ai-chat-log" class="chat-log concierge-log" aria-live="polite">
+            <div class="bot-msg">Welcome. How can I help with your dining plans?</div>
+        </div>
+        <div class="chat-input-row">
+            <label class="sr-only" for="ai-question">Ask the AI concierge</label>
+            <input type="text" id="ai-question" maxlength="400" placeholder="Ask about availability...">
+            <button type="button" id="ai-send-btn" class="icon-button" aria-label="Send question">Send</button>
+        </div>
+    </div>
+</section>
+{% endblock %}

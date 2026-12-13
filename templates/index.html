@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Reserve a Table | DineSphere{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">San Francisco Flagship · Live availability</p>
+        <h1>Reserve your table</h1>
+        <p>Thoughtful dining, instant table allocation, and a seamless arrival.</p>
+    </div>
+</section>
+<section class="page-shell booking-layout">
+    <form id="reservation-form" action="{{ url_for('book') }}" method="POST" class="booking-card">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <h2>Dining details</h2>
+        <div class="form-grid">
+            <label for="name">Full name *
+                <input type="text" id="name" name="name" required maxlength="80" autocomplete="name" placeholder="Your name">
+            </label>
+            <label for="phone">Phone number *
+                <input type="tel" id="phone" name="phone" required maxlength="20" autocomplete="tel" placeholder="+91 98765 43210">
+            </label>
+            <label for="email">Email address
+                <input type="email" id="email" name="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label for="guests">Guests *
+                <select id="guests" name="guests" required>
+                    {% for n in range(1, 7) %}
+                    <option value="{{ n }}">{{ n }} {{ 'guest' if n == 1 else 'guests' }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label for="booking_date">Date *
+                <input type="date" id="booking_date" name="booking_date" required>
+            </label>
+            <label for="booking_time">Time *
+                <input type="time" id="booking_time" name="booking_time" required>
+            </label>
+        </div>
+        <label for="special_requests">Dietary or seating notes
+            <textarea id="special_requests" name="special_requests" maxlength="250" rows="3" placeholder="Window seat, allergy notes, anniversary..."></textarea>
+        </label>
+        <button type="submit" class="primary-button">
+            <span class="button-label">Confirm reservation</span>
+            <span class="button-loading" hidden>Confirming...</span>
+        </button>
+    </form>
+    <aside class="concierge-card">
+        <p class="eyebrow">DineSphere AI</p>
+        <h2>Dining concierge</h2>
+        <p>Ask about live availability, seating capacity, or dining sessions.</p>
+        <div id="ai-chat-log" class="chat-log" aria-live="polite">
+            <div class="bot-msg">Hello! Try: "Do you have a table for 4 tonight?"</div>
+        </div>
+        <div class="chat-input-row">
+            <label class="sr-only" for="ai-question">Ask the AI concierge</label>
+            <input type="text" id="ai-question" maxlength="400" placeholder="Ask a question...">
+            <button type="button" id="ai-send-btn" class="icon-button" aria-label="Send question">Send</button>
+        </div>
+    </aside>
+</section>
+{% endblock %}

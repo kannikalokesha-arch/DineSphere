@@ -1,0 +1,20 @@
+[Unit]
+Description=Gunicorn instance for DineSphere
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/var/www/dinesphere
+Environment="PATH=/var/www/dinesphere/.venv/bin"
+EnvironmentFile=/var/www/dinesphere/.env
+ExecStart=/var/www/dinesphere/.venv/bin/gunicorn --workers 2 --threads 2 --bind unix:/var/www/dinesphere/dinesphere.sock -m 007 app:app
+Restart=always
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

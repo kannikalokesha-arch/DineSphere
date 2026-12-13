@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | DineSphere{% endblock %}
+{% block content %}
+<section class="page-shell dashboard-shell">
+    <div class="dashboard-header">
+        <div>
+            <p class="eyebrow">Operations suite</p>
+            <h1>Service analytics &amp; floor</h1>
+        </div>
+        <form action="{{ url_for('admin_logout') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="secondary-button">Log out</button>
+        </form>
+    </div>
+    <div class="stats-grid">
+        <article class="stat-card"><span>Confirmed bookings</span><strong>{{ insights.confirmed_bookings }}</strong></article>
+        <article class="stat-card"><span>Expected guests</span><strong>{{ insights.total_expected_guests }}</strong></article>
+        <article class="stat-card"><span>Active tables</span><strong>{{ insights.total_tables }}</strong></article>
+    </div>
+    <section class="table-card" aria-label="Reservations">
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Reference</th><th>Guest</th><th>Phone</th><th>Date &amp; time</th><th>Guests</th><th>Table</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                {% for r in reservations %}
+                    <tr>
+                        <td><code>{{ r.booking_ref }}</code></td>
+                        <td>{{ r.customer_name }}</td>
+                        <td>{{ r.phone }}</td>
+                        <td>{{ r.booking_start.replace('T', ' ') }}</td>
+                        <td>{{ r.guests }}</td>
+                        <td>#{{ r.table_number }}</td>
+                        <td><span class="status-badge {{ r.status.lower() }}">{{ r.status }}</span></td>
+                        <td>
+                            {% if r.status == 'Confirmed' %}
+                            <form action="{{ url_for('admin_cancel', reservation_id=r.id) }}" method="POST" onsubmit="return confirm('Cancel this reservation?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="danger-button">Cancel</button>
+                            </form>
+                            {% else %}&mdash;{% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="8">No reservations recorded yet.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</section>
+{% endblock %}

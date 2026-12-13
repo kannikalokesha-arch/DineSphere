@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DineSphere — Table Reservation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#0B132B',
+        'champagne-gold': '#C9A96E',
+        'warm-ivory': '#FCF9F4',
+        'soft-beige': '#EFE6D8',
+        'ai-indigo': '#5144DF',
+        'ai-violet': '#7C3AED',
+        'success': '#1F6F54',
+        'on-success': '#FFFFFF',
+        'warning': '#9A6700',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#131A33',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B132B',
+        'light-on-primary-container': '#DBE1FF',
+        'light-secondary': '#745A27',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEFD6',
+        'light-on-secondary-container': '#412D00',
+        'light-tertiary': '#5144DF',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E3DFFF',
+        'light-on-tertiary-container': '#120068',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FEFCFA',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#EFE6D8',
+        'light-surface-container-high': '#E5E2DD',
+        'light-surface-container-highest': '#DCDAD5',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#E3E1EA',
+        'light-on-surface-variant': '#45464D',
+        'light-outline': '#76767E',
+        'light-outline-variant': '#C6C6CE',
+        'light-inverse-surface': '#131A33',
+        'light-inverse-on-surface': '#FCF9F4',
+        'light-inverse-primary': '#BEC5E5',
+        'dark-primary': '#E4C285',
+        'dark-on-primary': '#261900',
+        'dark-primary-container': '#131A33',
+        'dark-on-primary-container': '#DBE1FF',
+        'dark-secondary': '#BEC5E5',
+        'dark-on-secondary': '#131A33',
+        'dark-secondary-container': '#282F49',
+        'dark-on-secondary-container': '#DBE1FF',
+        'dark-tertiary': '#C4C0FF',
+        'dark-on-tertiary': '#120068',
+        'dark-tertiary-container': '#2200A3',
+        'dark-on-tertiary-container': '#E3DFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B132B',
+        'dark-on-background': '#FCF9F4',
+        'dark-surface': '#0B132B',
+        'dark-surface-dim': '#080E20',
+        'dark-surface-bright': '#1D2645',
+        'dark-surface-container-lowest': '#070C1C',
+        'dark-surface-container-low': '#131A33',
+        'dark-surface-container': '#1B2340',
+        'dark-surface-container-high': '#282F49',
+        'dark-surface-container-highest': '#3E4660',
+        'dark-on-surface': '#FCF9F4',
+        'dark-surface-variant': '#282F49',
+        'dark-on-surface-variant': '#C6C6CE',
+        'dark-outline': '#8890AE',
+        'dark-outline-variant': '#3E4660',
+        'dark-inverse-surface': '#FCF9F4',
+        'dark-inverse-on-surface': '#131A33',
+        'dark-inverse-primary': '#745A27',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '450ms',
+        'surface-exit': '200ms',
+        'media-zoom': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'media-zoom': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'media-zoom': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&amp;family=Raleway:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-confirm {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Header -->
+    <header class="sticky top-0 z-40 bg-midnight-navy/95 backdrop-blur-md text-warm-ivory border-b border-champagne-gold/20">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../homepage/DineSphereHomepage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-gold rounded">
+          <svg class="w-9 h-9 text-champagne-gold" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.25" stroke-dasharray="4 3"></circle>
+            <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="1.5"></circle>
+            <circle cx="20" cy="20" r="3" fill="currentColor"></circle>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg tracking-wide text-warm-ivory">DineSphere</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../homepage/DineSphereHomepage.html" class="font-body text-label-lg text-warm-ivory/80 hover:text-warm-ivory transition-colors duration-state-change">Home</a>
+          <a href="TableReservation.html" aria-current="page" class="font-body text-label-lg text-champagne-gold border-b-2 border-champagne-gold pb-1">Reservations</a>
+          <a href="../ai-concierge/AIConcierge.html" class="font-body text-label-lg text-warm-ivory/80 hover:text-warm-ivory transition-colors duration-state-change flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px] text-dark-tertiary" aria-hidden="true">auto_awesome</span>
+            <span>AI Concierge</span>
+          </a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-label-lg text-warm-ivory/80 hover:text-warm-ivory transition-colors duration-state-change">Admin</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../ai-concierge/AIConcierge.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-champagne-gold text-midnight-navy font-body text-label-lg transition-transform duration-state-change hover:scale-[1.02]">
+            <span data-design-text-token="label-lg">Ask Concierge</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg md:px-gutter-xl py-12">
+      <!-- Page Title -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-10">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-widest text-light-secondary">San Francisco Flagship · Winter Seating</span>
+          <h1 data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface">Reserve Your Table</h1>
+        </div>
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-light-tertiary-container text-light-on-tertiary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">AI Pacing Active · Real-time floor availability</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Interactive Booking Column -->
+        <form id="reservation-form" novalidate class="lg:col-span-8 flex flex-col gap-gutter-xl">
+
+          <!-- Step 1: Date Picker & Guest Selection -->
+          <section class="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 flex flex-col gap-gutter-lg">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">1. Date &amp; Party Size</h2>
+              <span class="font-mono text-mono-md text-light-on-surface-variant">December 2026</span>
+            </header>
+
+            <!-- Interactive Date Picker Grid -->
+            <div>
+              <span class="block font-body text-label-lg text-light-on-surface mb-3">Select Evening</span>
+              <div class="grid grid-cols-4 sm:grid-cols-7 gap-gutter-sm" role="radiogroup" aria-label="Select reservation date">
+                <button type="button" data-date="Dec 13" class="date-btn flex flex-col items-center py-3 px-2 rounded-lg border border-champagne-gold bg-midnight-navy text-warm-ivory transition-colors">
+                  <span class="font-body text-label-sm opacity-80">Sun</span>
+                  <span class="font-mono text-title-md tabular-nums">13</span>
+                </button>
+                <button type="button" data-date="Dec 14" class="date-btn flex flex-col items-center py-3 px-2 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface hover:border-champagne-gold transition-colors">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Mon</span>
+                  <span class="font-mono text-title-md tabular-nums">14</span>
+                </button>
+                <button type="button" data-date="Dec 15" class="date-btn flex flex-col items-center py-3 px-2 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface hover:border-champagne-gold transition-colors">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Tue</span>
+                  <span class="font-mono text-title-md tabular-nums">15</span>
+                </button>
+                <button type="button" data-date="Dec 16" class="date-btn flex flex-col items-center py-3 px-2 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface hover:border-champagne-gold transition-colors">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Wed</span>
+                  <span class="font-mono text-title-md tabular-nums">16</span>
+                </button>
+                <button type="button" data-date="Dec 17" class="date-btn flex flex-col items-center py-3 px-2 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface hover:border-champagne-gold transition-colors">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Thu</span>
+                  <span class="font-mono text-title-md tabular-nums">17</span>
+                </button>
+                <button type="button" data-date="Dec 18" class="date-btn flex flex-col items-center py-3 px-2 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface hover:border-champagne-gold transition-colors">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Fri</span>
+                  <span class="font-mono text-title-md tabular-nums">18</span>
+                </button>
+                <button type="button" data-date="Dec 19" class="date-btn flex flex-col items-center py-3 px-2 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface hover:border-champagne-gold transition-colors">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Sat</span>
+                  <span class="font-mono text-title-md tabular-nums">19</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Guest Count Selector -->
+            <div>
+              <span class="block font-body text-label-lg text-light-on-surface mb-3">Number of Guests</span>
+              <div class="flex flex-wrap gap-gutter-sm" role="radiogroup" aria-label="Number of guests">
+                <button type="button" data-guests="2 Guests" class="guest-btn px-gutter-lg py-2.5 rounded-full border border-champagne-gold bg-midnight-navy text-warm-ivory font-body text-label-lg tabular-nums">2 Guests</button>
+                <button type="button" data-guests="3 Guests" class="guest-btn px-gutter-lg py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg tabular-nums hover:border-champagne-gold">3 Guests</button>
+                <button type="button" data-guests="4 Guests" class="guest-btn px-gutter-lg py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg tabular-nums hover:border-champagne-gold">4 Guests</button>
+                <button type="button" data-guests="6 Guests" class="guest-btn px-gutter-lg py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg tabular-nums hover:border-champagne-gold">6 Guests</button>
+                <button type="button" data-guests="8+ Private" class="guest-btn px-gutter-lg py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg tabular-nums hover:border-champagne-gold">8+ Private</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2: Available Time Slots -->
+          <section class="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2. Available Seating Times</h2>
+              <span class="font-body text-label-sm text-success">6 evening seatings open</span>
+            </header>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-gutter-sm">
+              <button type="button" data-time="17:30" class="time-btn py-3 px-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:border-champagne-gold">17:30</button>
+              <button type="button" data-time="18:15" class="time-btn py-3 px-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:border-champagne-gold">18:15</button>
+              <button type="button" data-time="19:00" class="time-btn py-3 px-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:border-champagne-gold">19:00</button>
+              <button type="button" data-time="19:30" class="time-btn py-3 px-gutter-md rounded-lg border border-champagne-gold bg-midnight-navy text-warm-ivory font-mono text-mono-md tabular-nums">19:30</button>
+              <button type="button" data-time="20:15" class="time-btn py-3 px-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:border-champagne-gold">20:15</button>
+              <button type="button" data-time="21:00" class="time-btn py-3 px-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:border-champagne-gold">21:00</button>
+            </div>
+          </section>
+
+          <!-- Step 3: Interactive Table Selection -->
+          <section class="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 flex flex-col gap-gutter-md">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">3. Choose Your Table</h2>
+              <span class="font-body text-body-md text-light-on-surface-variant">Click a zone to lock your preferred table</span>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <!-- COMPONENT: card-interactive-2 -->
+              <div role="button" tabindex="0" data-table="Chef&#39;s Counter · Seat 4" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="table-card flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-low border-2 border-champagne-gold cursor-pointer transition-colors duration-state-change">
+                <header class="flex items-center justify-between">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Chef&#39;s Counter · Seat 4</h3>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm px-2.5 py-0.5 rounded-full bg-champagne-gold text-midnight-navy">Selected</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Front-row view of the open hearth and tasting course plating.</p>
+              </div>
+
+              <!-- COMPONENT: card-interactive-2 -->
+              <div role="button" tabindex="0" data-table="Garden Terrace · T12" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="table-card flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 cursor-pointer transition-colors duration-state-change hover:border-champagne-gold">
+                <header class="flex items-center justify-between">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Garden Terrace · T12</h3>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-success">Available</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Heated glass conservatory overlooking the olive courtyard.</p>
+              </div>
+
+              <!-- COMPONENT: card-interactive-2 -->
+              <div role="button" tabindex="0" data-table="Midnight Salon · T08" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="table-card flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 cursor-pointer transition-colors duration-state-change hover:border-champagne-gold">
+                <header class="flex items-center justify-between">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Midnight Salon · T08</h3>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-success">Available</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Intimate velvet banquette beneath acoustic brass chandeliers.</p>
+              </div>
+
+              <!-- COMPONENT: card-interactive-2 -->
+              <div role="button" tabindex="0" data-table="Wine Cellar Alcove · T16" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="table-card flex flex-col gap-gutter-sm p-gutter-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 cursor-pointer transition-colors duration-state-change hover:border-champagne-gold">
+                <header class="flex items-center justify-between">
+                  <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Wine Cellar Alcove · T16</h3>
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-tertiary">AI Recommended</span>
+                </header>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Quiet glass-walled alcove adjacent to our 1,400-bottle cellar.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 4: Guest Details & Validation -->
+          <section class="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant/50 flex flex-col gap-gutter-lg">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">4. Guest Details</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Guest Full Name</span>
+                <input id="guest-name" type="text" value="Elena Rostova" placeholder="Elena Rostova" class="w-full px-gutter-md py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-champagne-gold/40 focus:outline-none">
+                <span id="name-error" role="alert" hidden data-design-text-token="body-md" class="font-body text-body-md text-light-error">Please enter the primary guest&#39;s full name.</span>
+              </label>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Email Address</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-[20px]" aria-hidden="true">mail</span>
+                  <input id="guest-email" type="email" inputmode="email" value="elena@dinesphere.com" placeholder="elena@dinesphere.com" class="w-full pl-10 pr-gutter-md py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-champagne-gold/40 focus:outline-none">
+                </div>
+                <span id="email-error" role="alert" hidden data-design-text-token="body-md" class="font-body text-body-md text-light-error">Please enter a valid email for your digital pass.</span>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">Dietary Notes or Occasion (Optional)</span>
+              <input id="guest-notes" type="text" placeholder="Anniversary celebration, no shellfish..." class="w-full px-gutter-md py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-2 focus:ring-champagne-gold/40 focus:outline-none">
+            </label>
+          </section>
+        </form>
+
+        <!-- Right Sticky Summary Panel -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-28 flex flex-col gap-gutter-lg">
+          <div class="p-gutter-xl rounded-xl bg-midnight-navy text-warm-ivory border border-champagne-gold/30 flex flex-col gap-gutter-lg shadow-lg">
+            <div class="flex items-center justify-between border-b border-warm-ivory/15 pb-gutter-md">
+              <div>
+                <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-widest text-champagne-gold">Reservation Summary</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-warm-ivory mt-1">DineSphere SF</h3>
+              </div>
+              <span class="material-symbols-outlined text-champagne-gold text-[28px]" aria-hidden="true">restaurant</span>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-warm-ivory/70">Date</dt>
+                <dd id="summary-date" class="font-mono text-mono-md text-warm-ivory tabular-nums">Dec 13, 2026</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-warm-ivory/70">Seating Time</dt>
+                <dd id="summary-time" class="font-mono text-mono-md text-champagne-gold tabular-nums">19:30</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-warm-ivory/70">Party Size</dt>
+                <dd id="summary-guests" class="font-body text-label-lg text-warm-ivory tabular-nums">2 Guests</dd>
+              </div>
+              <div class="flex items-center justify-between">
+                <dt class="font-body text-body-md text-warm-ivory/70">Selected Table</dt>
+                <dd id="summary-table" class="font-body text-label-lg text-warm-ivory text-right">Chef&#39;s Counter · Seat 4</dd>
+              </div>
+            </dl>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="confirm-booking-btn" type="submit" form="reservation-form" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-champagne-gold text-midnight-navy font-body text-label-lg transition-transform duration-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warm-ivory">
+              <span data-design-text-token="label-lg">Confirm Reservation</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            </button>
+
+            <p class="font-body text-label-sm text-warm-ivory/65 text-center">
+              Complimentary cancellation up to 4 hours prior to seating.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Animated Booking Confirmation Modal -->
+    <div id="confirmation-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-midnight-navy/75 backdrop-blur-sm">
+      <div class="max-w-md w-full rounded-xl bg-light-surface text-light-on-surface border border-champagne-gold p-gutter-xl flex flex-col items-center text-center gap-gutter-md shadow-2xl animate-confirm">
+        <div class="w-14 h-14 rounded-full bg-success/15 text-success flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+        </div>
+        <span class="font-mono text-mono-md px-3 py-1 rounded-full bg-light-surface-container text-light-secondary">RES-8492</span>
+        <h2 id="confirm-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">Your Table is Reserved</h2>
+        <p id="confirm-details" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          We look forward to welcoming Elena Rostova on Dec 13, 2026 at 19:30 for 2 Guests at Chef&#39;s Counter · Seat 4.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-sm w-full">
+          <button id="close-modal-btn" type="button" class="flex-1 px-gutter-lg py-3 rounded-full bg-midnight-navy text-warm-ivory font-body text-label-lg hover:opacity-90">Done</button>
+          <a href="../ai-concierge/AIConcierge.html" class="flex-1 px-gutter-lg py-3 rounded-full border border-light-outline-variant text-light-on-surface font-body text-label-lg hover:bg-light-surface-container">Pre-select Wine</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      let selectedDate = 'Dec 13';
+      let selectedGuests = '2 Guests';
+      let selectedTime = '19:30';
+      let selectedTable = "Chef's Counter · Seat 4";
+
+      const summaryDate = document.getElementById('summary-date');
+      const summaryGuests = document.getElementById('summary-guests');
+      const summaryTime = document.getElementById('summary-time');
+      const summaryTable = document.getElementById('summary-table');
+
+      document.querySelectorAll('.date-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.date-btn').forEach(b => {
+            b.className = 'date-btn flex flex-col items-center py-3 px-2 rounded-lg border border-light-outline-variant/60 bg-light-surface-container-low text-light-on-surface hover:border-champagne-gold transition-colors';
+          });
+          btn.className = 'date-btn flex flex-col items-center py-3 px-2 rounded-lg border border-champagne-gold bg-midnight-navy text-warm-ivory transition-colors';
+          selectedDate = btn.dataset.date;
+          summaryDate.textContent = selectedDate + ', 2026';
+        });
+      });
+
+      document.querySelectorAll('.guest-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.guest-btn').forEach(b => {
+            b.className = 'guest-btn px-gutter-lg py-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-label-lg tabular-nums hover:border-champagne-gold';
+          });
+          btn.className = 'guest-btn px-gutter-lg py-2.5 rounded-full border border-champagne-gold bg-midnight-navy text-warm-ivory font-body text-label-lg tabular-nums';
+          selectedGuests = btn.dataset.guests;
+          summaryGuests.textContent = selectedGuests;
+        });
+      });
+
+      document.querySelectorAll('.time-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.time-btn').forEach(b => {
+            b.className = 'time-btn py-3 px-gutter-md rounded-lg border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-mono-md tabular-nums hover:border-champagne-gold';
+          });
+          btn.className = 'time-btn py-3 px-gutter-md rounded-lg border border-champagne-gold bg-midnight-navy text-warm-ivory font-mono text-mono-md tabular-nums';
+          selectedTime = btn.dataset.time;
+          summaryTime.textContent = selectedTime;
+        });
+      });
+
+      document.querySelectorAll('.table-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.table-card').forEach(c => {
+            c.classList.remove('border-2', 'border-champagne-gold', 'bg-light-surface-container-low');
+            c.classList.add('border', 'border-light-outline-variant/60', 'bg-light-surface-container-lowest');
+          });
+          card.classList.remove('border', 'border-light-outline-variant/60', 'bg-light-surface-container-lowest');
+          card.classList.add('border-2', 'border-champagne-gold', 'bg-light-surface-container-low');
+          selectedTable = card.dataset.table;
+          summaryTable.textContent = selectedTable;
+        });
+      });
+
+      const form = document.getElementById('reservation-form');
+      const modal = document.getElementById('confirmation-modal');
+      const closeBtn = document.getElementById('close-modal-btn');
+      const nameInput = document.getElementById('guest-name');
+      const emailInput = document.getElementById('guest-email');
+      const nameError = document.getElementById('name-error');
+      const emailError = document.getElementById('email-error');
+      const confirmDetails = document.getElementById('confirm-details');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        if (!nameInput.value.trim()) {
+          nameError.removeAttribute('hidden');
+          nameInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        } else {
+          nameError.setAttribute('hidden', '');
+          nameInput.removeAttribute('aria-invalid');
+        }
+        if (!emailInput.value.includes('@')) {
+          emailError.removeAttribute('hidden');
+          emailInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        } else {
+          emailError.setAttribute('hidden', '');
+          emailInput.removeAttribute('aria-invalid');
+        }
+        if (valid) {
+          confirmDetails.textContent = `We look forward to welcoming ${nameInput.value.trim()} on ${selectedDate}, 2026 at ${selectedTime} for ${selectedGuests} at ${selectedTable}.`;
+          modal.removeAttribute('hidden');
+        }
+      });
+
+      closeBtn.addEventListener('click', () => modal.setAttribute('hidden', ''));
+    })();
+  </script>
+
+
+</body></html>
